@@ -1,30 +1,363 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="探索海洋 AI 微型校園的課程、專題與師生。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233e7c8c'/%3E%3Ctext x='9' y='47' font-size='42'%3E🐟%3C/text%3E%3C/svg%3E"><meta property="og:image" content="/preview.png"><meta property="og:title" content="政策島 · 潮間學城"><title>潮汐水族學城｜AI 學位學程</title><style>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="巡遊十二座生物展島，與魚種導師一起解讀海洋影像。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233e7c8c'/%3E%3Ctext x='9' y='47' font-size='42'%3E🐟%3C/text%3E%3C/svg%3E"><meta property="og:image" content="/preview.png"><meta property="og:title" content="潮境群島 · 海洋生物觀察館"><title>潮境群島｜海洋生物觀察館</title><style>
 *{box-sizing:border-box}body{margin:0;font:15px "Noto Sans TC","Microsoft JhengHei",sans-serif;color:#282a29;background:#edddcf}main,canvas{position:fixed;inset:0;width:100%;height:100%}header,aside,nav,#card{position:fixed;background:#fff8efef;border-radius:18px;padding:14px;box-shadow:0 5px 24px #43332322}header{top:16px;left:16px}h1{margin:0;font:700 27px Georgia,serif}small{color:#526c66}aside{right:16px;top:16px;width:235px;max-height:68vh;overflow:auto}nav{bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:4px}button,input,summary{font:inherit;cursor:pointer;min-height:44px;border:0;border-radius:9px;padding:8px;background:#fff8ef;color:inherit}button:hover,summary:hover{background:#fcea8b}button:focus-visible{outline:3px solid coral}#card{left:16px;bottom:98px;max-width:340px;max-height:52vh;overflow:auto}.tag{background:#fff8eddd;border-radius:20px;padding:3px 8px;font-size:12px;pointer-events:auto;cursor:pointer}.teacher{color:#944625}#msg{position:fixed;top:45%;left:20%;background:white;padding:16px}nav button{white-space:nowrap}@media(max-width:800px){aside{top:auto;bottom:80px;max-height:34vh;width:48%;right:6px}nav{width:98%;overflow:auto}#card{left:4px;width:50%}header{top:6px;left:6px}}
-body{background:radial-gradient(#fffdf9,#edddcf);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#253933}header,aside,nav,#card,#log{background:#fffaf0ed;backdrop-filter:blur(16px);border:1px solid #fff9;box-shadow:0 8px 30px #2a413824}header{padding:16px 20px}header small,.eyebrow{font:700 10px ui-monospace,monospace;letter-spacing:2px;color:#556f65}h1{font:800 31px system-ui;margin:3px 0}strong.time{font:italic 20px Georgia;color:#aa5138}header button{font-size:13px}aside{width:318px;max-height:calc(100dvh - 130px);padding:20px}aside input{width:100%;background:#eceee3;margin:8px 0}summary{border-bottom:1px solid #d8ddcf;font-weight:bold;background:transparent}.tag{min-height:0;box-shadow:0 2px 8px #4a2a1420;font-weight:700;white-space:nowrap}.tag.active,button[aria-pressed=true]{color:white;background:#263e38}.teacher{font-size:10px;border:1px solid #d4ab88}nav{border-radius:18px;max-width:96vw;overflow:auto;padding:7px}nav b{display:block;font:20px Georgia;color:#a95033}nav button{font-size:12px;min-width:52px}#card{width:340px;border-radius:22px;padding:22px;z-index:3}#card p{line-height:1.65}#card button,section button{margin:3px}.metric{display:inline-block;padding:12px;background:#f5e8d0;border-radius:10px;margin:4px}.metric b{font:italic 24px Georgia}#log{position:fixed;right:18px;top:18px;border-radius:18px;padding:18px;z-index:4;max-height:47vh;overflow:auto}#log li{margin:7px}#mobilehud{display:none}#legend{position:fixed;bottom:100px;right:16px;background:#fffae8;padding:8px;border-radius:8px;font-size:12px}button:active{background:#253933;color:white}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #db6a41}#msg{z-index:10;border-radius:18px;max-width:80vw}.grip{display:none}@media(max-width:800px){header{padding:8px 11px}h1{font-size:22px}#tools{position:absolute;top:105%;left:0;display:grid}aside,#card{left:0;right:0;bottom:0;width:100%;max-width:none;max-height:none;border-radius:22px 22px 0 0;padding:10px 18px;height:52dvh;z-index:3}#card{height:34dvh}.grip{display:block;width:100%;height:22px;touch-action:none;cursor:ns-resize}.grip:before{content:"";display:block;width:44px;height:4px;background:#abc0b3;border-radius:3px;margin:auto}nav{display:none;bottom:62px;left:auto;right:8px;transform:none;width:185px;grid-template-columns:repeat(3,1fr);z-index:5}nav.open{display:grid}#mobilehud{display:block;position:fixed;bottom:10px;right:10px;z-index:5}#legend{bottom:65px}}#aquarium{width:min(760px,94vw);padding:0;border:1px solid #a7ded6;border-radius:22px;overflow:auto;max-height:94dvh;color:#ecfcf4;background:#123d48;box-shadow:0 18px 80px #08232d77}#aquarium::backdrop{background:#082733bd}#aquarium .rim{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}#aquarium canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:2;cursor:crosshair}#aquarium h2{margin:2px 0}#aquarium .rim small{color:#abe5d7}#aquarium button{color:#153f46;background:#edfaee}#aquarium button:hover{background:#fcea8b}#aqFoot{padding:0 20px 16px}#aqFoot p{margin:9px 0}#aqChoices{display:flex;gap:6px;flex-wrap:wrap}#aqChoices button{min-height:34px;padding:5px 12px}#aqNext{margin-top:8px}</style><main></main><header><small>OCEAN AI　/　AQUARIUM</small><h1 data-en="Tidal Aquarium Campus">潮汐水族學城</h1><span data-en="Policy Islands · AI campus">政策島 · AI 學位學程</span>　<strong class="time">10:00</strong><div id="tools"></div></header><aside hidden><div class="grip"></div><small class="eyebrow">CAMPUS DIRECTORY</small><h2 data-en="Campus directory">校園索引</h2><div id="tabs"></div><input placeholder="搜尋學院、課程或老師" aria-label="Search"><section></section></aside><article id="card" hidden></article><div id="log" hidden></div><small id="legend" hidden></small><nav></nav><button id="mobilehud">◷ 時間</button><div id="msg">政策島<br>正在組合政策城市…</div>
+body{background:radial-gradient(#fffdf9,#edddcf);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#253933}header,aside,nav,#card,#log{background:#fffaf0ed;backdrop-filter:blur(16px);border:1px solid #fff9;box-shadow:0 8px 30px #2a413824}header{padding:16px 20px}header small,.eyebrow{font:700 10px ui-monospace,monospace;letter-spacing:2px;color:#556f65}h1{font:800 31px system-ui;margin:3px 0}strong.time{font:italic 20px Georgia;color:#aa5138}header button{font-size:13px}aside{width:318px;max-height:calc(100dvh - 130px);padding:20px}aside input{width:100%;background:#eceee3;margin:8px 0}summary{border-bottom:1px solid #d8ddcf;font-weight:bold;background:transparent}.tag{min-height:0;box-shadow:0 2px 8px #4a2a1420;font-weight:700;white-space:nowrap}.tag.active,button[aria-pressed=true]{color:white;background:#263e38}.teacher{font-size:10px;border:1px solid #d4ab88}nav{border-radius:18px;max-width:96vw;overflow:auto;padding:7px}nav b{display:block;font:20px Georgia;color:#a95033}nav button{font-size:12px;min-width:52px}#card{width:340px;border-radius:22px;padding:22px;z-index:3}#card p{line-height:1.65}#card button,section button{margin:3px}.metric{display:inline-block;padding:12px;background:#f5e8d0;border-radius:10px;margin:4px}.metric b{font:italic 24px Georgia}#log{position:fixed;right:18px;top:18px;border-radius:18px;padding:18px;z-index:4;max-height:47vh;overflow:auto}#log li{margin:7px}#mobilehud{display:none}#legend{position:fixed;bottom:100px;right:16px;background:#fffae8;padding:8px;border-radius:8px;font-size:12px}button:active{background:#253933;color:white}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #db6a41}#msg{z-index:10;border-radius:18px;max-width:80vw}.grip{display:none}@media(max-width:800px){header{padding:8px 11px}h1{font-size:22px}#tools{position:absolute;top:105%;left:0;display:grid}aside,#card{left:0;right:0;bottom:0;width:100%;max-width:none;max-height:none;border-radius:22px 22px 0 0;padding:10px 18px;height:52dvh;z-index:3}#card{height:34dvh}.grip{display:block;width:100%;height:22px;touch-action:none;cursor:ns-resize}.grip:before{content:"";display:block;width:44px;height:4px;background:#abc0b3;border-radius:3px;margin:auto}nav{display:none;bottom:62px;left:auto;right:8px;transform:none;width:185px;grid-template-columns:repeat(3,1fr);z-index:5}nav.open{display:grid}#mobilehud{display:block;position:fixed;bottom:10px;right:10px;z-index:5}#legend{bottom:65px}}#aquarium{width:min(760px,94vw);padding:0;border:1px solid #a7ded6;border-radius:22px;overflow:auto;max-height:94dvh;color:#ecfcf4;background:#123d48;box-shadow:0 18px 80px #08232d77}#aquarium::backdrop{background:#082733bd}#aquarium .rim{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}#aquarium canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:2;cursor:crosshair}#aquarium h2{margin:2px 0}#aquarium .rim small{color:#abe5d7}#aquarium button{color:#153f46;background:#edfaee}#aquarium button:hover{background:#fcea8b}#aqFoot{padding:0 20px 16px}#aqFoot p{margin:9px 0}#aqChoices{display:flex;gap:6px;flex-wrap:wrap}#aqChoices button{min-height:34px;padding:5px 12px}#aqNext{margin-top:8px}</style><main></main><header><small>OCEAN AI　/　AQUARIUM</small><h1 data-en="Tidal Aquarium Isles">潮境群島</h1><span data-en="Marine Life Galleries · AI Survey Team">海洋生物觀察館 · AI 調查隊</span>　<strong class="time">10:00</strong><div id="tools"></div></header><aside hidden><div class="grip"></div><small class="eyebrow">AQUARIUM DIRECTORY</small><h2 data-en="Gallery directory">展區索引</h2><div id="tabs"></div><input placeholder="搜尋展島、觀察任務或導師" aria-label="Search"><section></section></aside><article id="card" hidden></article><div id="log" hidden></div><small id="legend" hidden></small><nav></nav><button id="mobilehud">◷ 時間</button><div id="msg">潮境群島<br>正在布置水族展區…</div>
 <dialog id="aquarium" aria-labelledby="aqTitle"><div class="rim"><div><small id="aqIndex"></small><h2 id="aqTitle"></h2></div><button id="aqClose" aria-label="Close">×</button></div><canvas width="800" height="400" id="aqView"></canvas><div id="aqFoot"><p id="aqTask"></p><div id="aqChoices"></div><p id="aqResult" role="status"></p><button id="aqNext" hidden></button></div></dialog><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script type="module">
 const DATA={schools:[
-['入學港','學習導航 校園導覽 海洋觀察 資料筆記'],['程式島','程式設計 演算法 程式測試 感測實作'],['數學灣','線性代數 機率模型 微積分 數值分析'],['資料丘','資料清理 資料庫 資料視覺化 圖表設計'],['影像礁','電腦視覺 魚群辨識 影像標註 色彩分析'],['聲學岬','音訊分析 海聲採集 頻譜閱讀 訊號處理'],['生態洲','物種辨識 棲地觀察 珊瑚調查 生態筆記'],['機器港','控制系統 水下載具 機器感知 路徑規劃'],['專題町','專題提案 原型實作 成果展示 協作討論'],['創作嶼','互動設計 數位敘事 海報設計 模型製作'],['生活灣','球場活動 音樂排練 閱讀時光 社團交流'],['研究岬','論文研讀 實驗設計 研究倫理 競賽頒獎']
-].map(([name,items],i)=>({name,teacher:['林澄','周禾','方晴','沈青','許杉','江弦','葉汐','陸帆','季安','莊采','陶樂','宋研'][i],items:items.split(' ').map((name,j)=>({name,id:'i'+i+'-'+j,model:[['tower','stall','globe','book'],['lab','book','clock','dish'],['globe','clock','hall','lab'],['hall','tower','stage','book'],['dish','globe','lab','stall'],['stage','dish','clock','lab'],['garden','hut','garden','book'],['lab','dock','dish','tower'],['hall','lab','stage','stall'],['stage','book','stall','hut'],['court','stage','book','garden'],['book','lab','hall','podium']][i][j],facts:[(2+j)+' 人小組',(1+i%3)+' 次實作'],summary:'在'+name+'工作站完成觀察、練習與分享。',year:Math.min(4,1+Math.floor(i/3)),hours:2+j}))})),coords:[[0,0],[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1],[2,-1],[1,1],[-2,1],[-1,-1],[0,2]],flows:[[0,1],[1,3],[2,3],[3,4],[4,6],[5,8],[7,8],[8,11]],times:[6,12,18,21],cargo:['筆記','資料卡','公式書','影像','樹苗','錄音','零件','獎盃'],grades:['大一','大二','大三','大四','研究生'],levels:['official','thematic','pending','official','thematic','pending','official','thematic'],dayCycle:[0,360,540,720,900,1080,1260].map((start,j)=>({start,items:Array.from({length:5},(_,i)=>'i'+((j*2+i)%12)+'-'+(j%4))})),frames:[[0,'1e2c58','3f4f80','b4c2ff',1.15,'94a2d8','64566a',1.85,1,'5a88b2'],[300,'26365f','4c5688','b8c4ff',1,'96a4da','66586c',1.85,1,'5c8ab4'],[360,'7f8fc4','f6c3a6','ffb48a',1.3,'f3c6b5','6b5a5a',1.1,.55,'8fb7c4'],[450,'a9d1ea','fbe6d3','ffe2c4',2.4,'eaf2f6','8a7a68',1.25,0,'9fcfd6'],[720,'9fd0ec','f4eee3','fff1de',2.9,'eef6fa','8f8270',1.35,0,'a9d8db'],[960,'a6cfe6','f8e7d2','ffe3c0',2.5,'f1efe8','8a7a66',1.25,0,'9fcbd2'],[1065,'8b8fc4','f7b98f','ff9f6a',1.8,'f6d2bc','7d6660',1.2,.3,'93a9bd'],[1140,'5a5e9e','d99aa6','ff9a7a',1.3,'c0b2e0','655868',1.35,.75,'6a7cab'],[1260,'22325f','445488','c0ccff',1.2,'98a8dc','685a6e',1.9,1,'5a88b2']]};
+ {
+  "name": "溪哥溪谷",
+  "en": "Minnow Creek",
+  "teacher": "溪哥",
+  "teacherEn": "Minnow",
+  "items": [
+   {
+    "name": "溪魚游向標註",
+    "en": "Tag fish headings",
+    "model": "fish"
+   },
+   {
+    "name": "溪石藻膜觀察",
+    "en": "Inspect rock algae",
+    "model": "kelp"
+   },
+   {
+    "name": "魚群間距量測",
+    "en": "Measure schooling gaps",
+    "model": "fish"
+   },
+   {
+    "name": "溪流影像巡查",
+    "en": "Survey stream footage",
+    "model": "pearl"
+   }
+  ]
+ },
+ {
+  "name": "彈塗魚潮灘",
+  "en": "Mudskipper Flats",
+  "teacher": "彈塗魚",
+  "teacherEn": "Mudskipper",
+  "items": [
+   {
+    "name": "泥灘洞口計數",
+    "en": "Count burrow openings",
+    "model": "fish"
+   },
+   {
+    "name": "胸鰭步態追蹤",
+    "en": "Track fin steps",
+    "model": "fish"
+   },
+   {
+    "name": "潮痕高度量測",
+    "en": "Measure tide marks",
+    "model": "pearl"
+   },
+   {
+    "name": "紅樹林根系素描",
+    "en": "Sketch mangrove roots",
+    "model": "kelp"
+   }
+  ]
+ },
+ {
+  "name": "魟魚沙洲",
+  "en": "Stingray Shoal",
+  "teacher": "藍點魟",
+  "teacherEn": "Bluespotted Ray",
+  "items": [
+   {
+    "name": "魟翼輪廓描記",
+    "en": "Trace ray wings",
+    "model": "ray"
+   },
+   {
+    "name": "沙紋方向標註",
+    "en": "Label sand ripples",
+    "model": "pearl"
+   },
+   {
+    "name": "藍點花紋比對",
+    "en": "Match blue spots",
+    "model": "ray"
+   },
+   {
+    "name": "沙床巡游追蹤",
+    "en": "Track a ray patrol",
+    "model": "ray"
+   }
+  ]
+ },
+ {
+  "name": "花園鰻沙庭",
+  "en": "Garden Eel Terrace",
+  "teacher": "花園鰻",
+  "teacherEn": "Garden Eel",
+  "items": [
+   {
+    "name": "探頭鰻影計數",
+    "en": "Count peeking eels",
+    "model": "eel"
+   },
+   {
+    "name": "沙穴位置製圖",
+    "en": "Map sand burrows",
+    "model": "eel"
+   },
+   {
+    "name": "攝食姿態速寫",
+    "en": "Sketch feeding poses",
+    "model": "eel"
+   },
+   {
+    "name": "水流方向標記",
+    "en": "Mark current direction",
+    "model": "kelp"
+   }
+  ]
+ },
+ {
+  "name": "小丑魚珊瑚礁",
+  "en": "Clownfish Reef",
+  "teacher": "小丑魚",
+  "teacherEn": "Clownfish",
+  "items": [
+   {
+    "name": "小丑魚白帶辨識",
+    "en": "Identify clownfish bands",
+    "model": "fish"
+   },
+   {
+    "name": "海葵觸手描圖",
+    "en": "Trace anemone tentacles",
+    "model": "anemone"
+   },
+   {
+    "name": "枝狀珊瑚建模",
+    "en": "Model coral branches",
+    "model": "coral"
+   },
+   {
+    "name": "礁魚配色圖鑑",
+    "en": "Build a reef colour atlas",
+    "model": "fish"
+   }
+  ]
+ },
+ {
+  "name": "白鯨回聲灣",
+  "en": "Beluga Sound",
+  "teacher": "白鯨",
+  "teacherEn": "Beluga",
+  "items": [
+   {
+    "name": "白鯨聲紋比對",
+    "en": "Compare beluga calls",
+    "model": "whale"
+   },
+   {
+    "name": "水聽器採音",
+    "en": "Sample hydrophone audio",
+    "model": "pearl"
+   },
+   {
+    "name": "鯨群呼吸計時",
+    "en": "Time surfacing whales",
+    "model": "whale"
+   },
+   {
+    "name": "回聲圖譜製作",
+    "en": "Chart an echogram",
+    "model": "pearl"
+   }
+  ]
+ },
+ {
+  "name": "海馬草床",
+  "en": "Seahorse Meadow",
+  "teacher": "海馬",
+  "teacherEn": "Seahorse",
+  "items": [
+   {
+    "name": "海馬捲尾素描",
+    "en": "Sketch curled tails",
+    "model": "horse"
+   },
+   {
+    "name": "海草葉片計數",
+    "en": "Count seagrass blades",
+    "model": "kelp"
+   },
+   {
+    "name": "擬態輪廓辨識",
+    "en": "Detect camouflage",
+    "model": "horse"
+   },
+   {
+    "name": "草床生物普查",
+    "en": "Survey meadow life",
+    "model": "kelp"
+   }
+  ]
+ },
+ {
+  "name": "綠蠵龜潟湖",
+  "en": "Green Turtle Lagoon",
+  "teacher": "綠蠵龜",
+  "teacherEn": "Green Turtle",
+  "items": [
+   {
+    "name": "龜甲盾片描圖",
+    "en": "Trace shell scutes",
+    "model": "turtle"
+   },
+   {
+    "name": "海龜換氣觀察",
+    "en": "Watch turtles surface",
+    "model": "turtle"
+   },
+   {
+    "name": "潟湖航跡製圖",
+    "en": "Map lagoon tracks",
+    "model": "pearl"
+   },
+   {
+    "name": "海草覓食紀錄",
+    "en": "Record seagrass grazing",
+    "model": "kelp"
+   }
+  ]
+ },
+ {
+  "name": "海月水母灣",
+  "en": "Moon Jelly Bay",
+  "teacher": "海月水母",
+  "teacherEn": "Moon Jelly",
+  "items": [
+   {
+    "name": "水母搏動計時",
+    "en": "Time jelly pulses",
+    "model": "jelly"
+   },
+   {
+    "name": "傘緣輪廓標註",
+    "en": "Trace bell outlines",
+    "model": "jelly"
+   },
+   {
+    "name": "浮游軌跡重建",
+    "en": "Plot drifting jellies",
+    "model": "pearl"
+   },
+   {
+    "name": "水母攝影展演",
+    "en": "Curate a jelly photo show",
+    "model": "jelly"
+   }
+  ]
+ },
+ {
+  "name": "章魚礁洞",
+  "en": "Octopus Grotto",
+  "teacher": "章魚",
+  "teacherEn": "Octopus",
+  "items": [
+   {
+    "name": "吸盤排列描圖",
+    "en": "Map sucker patterns",
+    "model": "octopus"
+   },
+   {
+    "name": "變色影像配對",
+    "en": "Pair colour changes",
+    "model": "octopus"
+   },
+   {
+    "name": "礁洞藏身觀察",
+    "en": "Observe reef dens",
+    "model": "coral"
+   },
+   {
+    "name": "腕足動態速寫",
+    "en": "Sketch moving arms",
+    "model": "octopus"
+   }
+  ]
+ },
+ {
+  "name": "企鵝冰岸",
+  "en": "Penguin Ice Shelf",
+  "teacher": "巴布亞企鵝",
+  "teacherEn": "Gentoo Penguin",
+  "items": [
+   {
+    "name": "企鵝泳姿分解",
+    "en": "Analyse penguin strokes",
+    "model": "penguin"
+   },
+   {
+    "name": "冰岸足跡辨識",
+    "en": "Identify ice tracks",
+    "model": "penguin"
+   },
+   {
+    "name": "潛泳接力挑戰",
+    "en": "Run a diving relay",
+    "model": "pearl"
+   },
+   {
+    "name": "極地攝影評選",
+    "en": "Judge polar photography",
+    "model": "penguin"
+   }
+  ]
+ },
+ {
+  "name": "鮟鱇深海溝",
+  "en": "Anglerfish Trench",
+  "teacher": "鮟鱇魚",
+  "teacherEn": "Anglerfish",
+  "items": [
+   {
+    "name": "發光誘餌偵測",
+    "en": "Detect glowing lures",
+    "model": "angler"
+   },
+   {
+    "name": "深海微光攝影",
+    "en": "Photograph faint lights",
+    "model": "pearl"
+   },
+   {
+    "name": "暗水魚影辨識",
+    "en": "Identify deep silhouettes",
+    "model": "angler"
+   },
+   {
+    "name": "深海觀測成果展",
+    "en": "Exhibit deep-sea findings",
+    "model": "angler"
+   }
+  ]
+ }
+].map((zone,i)=>({...zone,items:zone.items.map((item,j)=>({...item,id:'i'+i+'-'+j,facts:[(2+j)+' 人調查隊',(1+i%3)+' 次觀測'],summary:'在'+zone.name+'完成「'+item.name+'」，把結果收入展區觀察簿。',year:Math.min(4,1+Math.floor(i/3)),hours:2+j}))})),coords:[[0,0],[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1],[2,-1],[1,1],[-2,1],[-1,-1],[0,2]],flows:[[0,1],[1,3],[2,3],[3,4],[4,6],[5,8],[7,8],[8,11]],times:[6,12,18,21],cargo:['溪流流向圖','潮位計','魟魚圖卡','珊瑚礁影像','海草樣本','白鯨錄音','海龜航跡圖','水母攝影底片'],grades:['飛魚隊・大一','銀鯧隊・大二','燕魟隊・大三','旗魚隊・大四','鯨鯊隊・研究生'],levels:['official','thematic','pending','official','thematic','pending','official','thematic'],dayCycle:[0,360,540,720,900,1080,1260].map((start,j)=>({start,items:Array.from({length:5},(_,i)=>'i'+((j*2+i)%12)+'-'+(j%4))})),frames:[[0,'1e2c58','3f4f80','b4c2ff',1.15,'94a2d8','64566a',1.85,1,'5a88b2'],[300,'26365f','4c5688','b8c4ff',1,'96a4da','66586c',1.85,1,'5c8ab4'],[360,'7f8fc4','f6c3a6','ffb48a',1.3,'f3c6b5','6b5a5a',1.1,.55,'8fb7c4'],[450,'a9d1ea','fbe6d3','ffe2c4',2.4,'eaf2f6','8a7a68',1.25,0,'9fcfd6'],[720,'9fd0ec','f4eee3','fff1de',2.9,'eef6fa','8f8270',1.35,0,'a9d8db'],[960,'a6cfe6','f8e7d2','ffe3c0',2.5,'f1efe8','8a7a66',1.25,0,'9fcbd2'],[1065,'8b8fc4','f7b98f','ff9f6a',1.8,'f6d2bc','7d6660',1.2,.3,'93a9bd'],[1140,'5a5e9e','d99aa6','ff9a7a',1.3,'c0b2e0','655868',1.35,.75,'6a7cab'],[1260,'22325f','445488','c0ccff',1.2,'98a8dc','685a6e',1.9,1,'5a88b2']]};
 
 DATA.exhibits=[
- {name:['溪流觀察窗','Stream window'],species:['溪魚','Stream fish'],task:['找出逆著水流的橘色溪魚，替牠標註游向。','Tag the orange fish swimming against the current.'],note:['水流朝右，這條魚的頭朝左。你完成了一筆方向標註。','The current runs right and the fish faces left. You labelled its heading.'],colors:['#64bca9','#164d55'],zone:0},
- {name:['珊瑚礁觀景廊','Coral reef gallery'],species:['條紋小丑魚','Striped clownfish'],task:['觀察體表花紋，點選有兩道白帶的橘色魚。','Look for two white bands on an orange fish.'],note:['你標出了兩道白帶，這筆影像可以加入魚類辨識練習。','Your two-band annotation can now be used in the fish recognition exercise.'],colors:['#32acaf','#0f456d'],zone:4},
- {name:['深海微光艙','Deep ocean chamber'],species:['燈籠鮟鱇','Anglerfish'],task:['在深水中找出頭前帶著一點微光的魚。','Find the fish with a glowing lure in front of its head.'],note:['你找到了發光誘餌，完成低光影像的一筆特徵標註。','You found the luminous lure and labelled a feature in a low-light image.'],colors:['#285579','#071a35'],zone:11}
+ {name:['溪哥逆流觀察窗','Minnow current window'],species:['溪哥','Minnow'],task:['找出逆著水流的橘色溪哥，替牠標註游向。','Tag the orange minnow swimming against the current.'],note:['水流朝右，這條魚的頭朝左。你完成了一筆方向標註。','The current runs right and the fish faces left. You labelled its heading.'],colors:['#64bca9','#164d55'],zone:0},
+ {name:['小丑魚白帶觀景廊','Clownfish band gallery'],species:['條紋小丑魚','Striped clownfish'],task:['觀察體表花紋，點選有兩道白帶的橘色魚。','Look for two white bands on an orange fish.'],note:['你標出了兩道白帶，這筆影像可以加入魚類辨識練習。','Your two-band annotation can now be used in the fish recognition exercise.'],colors:['#32acaf','#0f456d'],zone:4},
+ {name:['鮟鱇誘餌微光艙','Anglerfish lure chamber'],species:['燈籠鮟鱇','Anglerfish'],task:['在深水中找出頭前帶著一點微光的魚。','Find the fish with a glowing lure in front of its head.'],note:['你找到了發光誘餌，完成低光影像的一筆特徵標註。','You found the luminous lure and labelled a feature in a low-light image.'],colors:['#285579','#071a35'],zone:11}
 ];
 
 const en=new URLSearchParams(location.search).get('lang')==='en',tr=(zh,eng)=>en?eng:zh,$=s=>document.querySelector(s),card=$('#card'),nav=$('nav');
 document.documentElement.lang=en?'en':'zh-Hant';
 document.querySelectorAll('[data-en]').forEach(e=>{if(en)e.textContent=e.dataset.en});
-const englishSchools='Arrival Port|Code Island|Math Bay|Data Hill|Vision Reef|Acoustic Cape|Ecology Isle|Robotics Port|Project Town|Creative Isle|Leisure Bay|Research Cape'.split('|');
-const englishItems='Orientation,Campus tour,Ocean survey,Field notes,Programming,Algorithms,Software testing,Sensors,Linear algebra,Probability,Calculus,Numerical analysis,Data cleaning,Databases,Data visualization,Chart design,Computer vision,Fish recognition,Image labelling,Colour analysis,Audio analysis,Ocean recording,Spectrograms,Signal processing,Species ID,Habitat survey,Coral survey,Ecology notebook,Control systems,Submersibles,Robot perception,Path planning,Project pitch,Prototyping,Showcase,Team critique,Interaction design,Digital narrative,Poster design,Model making,Sports,Music rehearsal,Reading,Clubs,Paper reading,Experiment design,Research ethics,Competition awards'.split(',');
-const school=i=>tr(DATA.schools[i].name,englishSchools[i]),course=(i,j)=>tr(DATA.schools[i].items[j].name,englishItems[i*4+j]),cargo=i=>tr(DATA.cargo[i],['Notes','Data cards','Workbook','Images','Seedlings','Recording','Parts','Trophy'][i]),teacher=i=>tr(DATA.schools[i].teacher+'老師','Prof. '+['Lin','Chou','Fang','Shen','Hsu','Chiang','Yeh','Lu','Chi','Chuang','Tao','Sung'][i]);
+const school=i=>tr(DATA.schools[i].name,DATA.schools[i].en),course=(i,j)=>tr(DATA.schools[i].items[j].name,DATA.schools[i].items[j].en),cargo=i=>tr(DATA.cargo[i],['Current charts','Tide gauges','Ray photo cards','Reef footage','Seagrass samples','Whale recordings','Turtle track maps','Jelly photo plates'][i]),teacher=i=>tr(DATA.schools[i].teacher+'導師','Guide '+DATA.schools[i].teacherEn);
 function el(tag,parent,txt='',cl=''){const e=document.createElement(tag);e.textContent=txt;e.className=cl;parent.append(e);return e}
 function button(p,t,fn){const b=el('button',p,t);b.onclick=fn;return b}
 function panel(title,body='',category='FIELD NOTES'){card.hidden=false;card.replaceChildren();el('div',card,'','grip');el('small',card,category,'eyebrow');el('h2',card,title);if(body)el('p',card,body);button(card,tr('關閉','Close'),()=>{card.hidden=true;clearSelection()});if(innerWidth<=800)$('aside').hidden=true}
 function stored(k,val){try{if(val!==undefined)localStorage.setItem(k,val);return localStorage.getItem(k)}catch{return null}}
 let openAquarium;let clearSelection=()=>{};
 async function stats(){panel(tr('參訪紀錄','Visit records'),tr('讀取中…','Loading…'));try{const r=await fetch('/api/visits');if(!r.ok)throw Error();const d=await r.json();panel(tr('參訪紀錄','Visit records'),tr('以匿名瀏覽器識別碼估算訪客。日期採臺灣時間。','Visitors are counted per browser. Dates use Taipei time.'));for(const [k,n] of [[tr('造訪','Visits'),d.views],[tr('訪客','Visitors'),d.users],[tr('平均秒數','Mean seconds'),d.average]]){const m=el('span',card,'','metric');el('b',m,n);el('div',m,k)}el('h3',card,tr('每日造訪 / 訪客','Daily visits / visitors'));for(const row of d.days)el('p',card,row.date+'　'+row.views+' / '+row.users)}catch{panel(tr('參訪紀錄','Visit records'),tr('目前無法取得統計，請確認 Vercel 的 Upstash 連線設定。','Statistics unavailable. Check the Upstash connection in Vercel.'))}}
-function help(){panel(tr('探索這座學城','Explore the campus'),'', 'FIELD GUIDE');for(const t of [tr('① 拖曳旋轉視角。手機一指平移、雙指旋轉與縮放。','① Drag to orbit. On touchscreens, pan with one finger and rotate or zoom with two.'),tr('② 點島牌選課，點老師聽專業介紹。','② Pick an island to explore classes. Select a teacher for an introduction.'),tr('③ 沿著搬運路線，觀察學生跨島協作。','③ Follow student deliveries across the campus.')])el('p',card,t);button(card,tr('水族觀察航線','Aquarium trail'),()=>openAquarium(0));button(card,tr('參訪紀錄','Visit records'),stats);const a=el('a',card,tr('海洋主題參考 · 海生館','Ocean exhibit reference · NMMBA'));a.href='https://www.nmmba.gov.tw/cp.aspx?n=4A2DB40EB35F337E&s=058259B757CDB3D9';a.target='_blank';el('p',card,tr('師生與活動均為虛構。模型與圖像由程式繪製。','People and activities are fictional. All artwork is procedural.'))}
+function help(){panel(tr('海洋生物觀察指南','Aquarium field guide'),'', 'AQUARIUM GUIDE');for(const t of [tr('① 拖曳旋轉視角。手機一指平移、雙指旋轉與縮放。','① Drag to orbit. On touchscreens, pan with one finger and rotate or zoom with two.'),tr('② 點展島看觀察任務，點魚種導師看專長。','② Pick a habitat for surveys or a species guide for an introduction.'),tr('③ 沿著搬運路線，觀察調查隊跨展區交接。','③ Follow survey deliveries across habitats.')])el('p',card,t);button(card,tr('水族觀察航線','Aquarium trail'),()=>openAquarium(0));button(card,tr('參訪紀錄','Visit records'),stats);const a=el('a',card,tr('海洋主題參考 · 海生館','Ocean exhibit reference · NMMBA'));a.href='https://www.nmmba.gov.tw/cp.aspx?n=4A2DB40EB35F337E&s=058259B757CDB3D9';a.target='_blank';el('p',card,tr('師生與活動均為虛構。模型與圖像由程式繪製。','People and activities are fictional. All artwork is procedural.'))}
 try{let id=stored('campusVisitor')||crypto.randomUUID();stored('campusVisitor',id);const visit=crypto.randomUUID();let total=0,since=document.hidden?null:performance.now();function record(){const seconds=Math.floor((total+(since===null?0:performance.now()-since))/1000);navigator.sendBeacon('/api/visits',JSON.stringify({id,visit,seconds}))}record();document.addEventListener('visibilitychange',()=>{if(document.hidden&&since!==null){total+=performance.now()-since;since=null;record()}else if(!document.hidden)since=performance.now()});setInterval(()=>{if(!document.hidden)record()},30000);addEventListener('pagehide',record)}catch{}
 
 
@@ -47,37 +380,69 @@ const water=new T.ShaderMaterial({uniforms:{clock:{value:0},tint:{value:new T.Co
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`});add(new T.CircleGeometry(160,64).rotateX(-PI/2),water).position.y=waterY;
-const geometry={box:new T.BoxGeometry(),rbox:new RoundedBoxGeometry(1,1,1,2,.12),cyl:new T.CylinderGeometry(.5,.5,1,14),hex:new T.CylinderGeometry(.5,.5,1,6),cone:new T.ConeGeometry(.5,1,12),hip:new T.ConeGeometry(.71,1,4).rotateY(PI/4),ball:new T.SphereGeometry(.5,14,10),ico:new T.IcosahedronGeometry(.5,1),dome:new T.SphereGeometry(.5,12,7,0,TAU,0,PI/2),ring:new T.TorusGeometry(.44,.06,6,16),glow:new T.SphereGeometry(.5,8,6),win:new T.BoxGeometry()};
+const geometry={box:new RoundedBoxGeometry(1,1,1,2,.13),rbox:new RoundedBoxGeometry(1,1,1,3,.24),cyl:new T.CylinderGeometry(.5,.5,1,28),hex:new T.CylinderGeometry(.5,.5,1,6),cone:new T.ConeGeometry(.5,1,12),hip:new T.ConeGeometry(.71,1,4).rotateY(PI/4),ball:new T.SphereGeometry(.5,28,20),ico:new T.SphereGeometry(.5,16,12),dome:new T.SphereGeometry(.5,28,14,0,TAU,0,PI/2),ring:new T.TorusGeometry(.44,.06,6,16),glow:new T.SphereGeometry(.5,8,6),win:new RoundedBoxGeometry(1,1,1,2,.13)};
 const solid=new T.MeshStandardMaterial({roughness:.78}),glow=new T.MeshStandardMaterial({emissive:0xffc777,roughness:.75}),batches=new Map(),staticHits=[],dummy=new T.Object3D(),tags=[],pins=[],pos=DATA.coords.map(([q,r])=>v(Math.sqrt(3)*2.28*(q+r/2),TOP,3.42*r)),leaf=['#9cc27a','#8db86f','#728f5f'],roof=['#ce654b','#539995','#7a87b2','#dfa95a'],cream='#f4ebdd',wood='#b48560',ink='#354841',glass='#86a8a6';
 let owner=null,lod=false;
 function part(k,x,y,z,a,b,c,color,ry=0,rz=0){const key=k+(lod?'_lod':'');if(!batches.has(key))batches.set(key,{k,parts:[],lod});dummy.position.set(x,y,z);dummy.rotation.set(0,ry,rz);dummy.scale.set(a,b,c).multiplyScalar(1+(random()-.5)*.0144);dummy.updateMatrix();batches.get(key).parts.push({matrix:dummy.matrix.clone(),color:new T.Color(color),owner})}
 function tag(name,p,fn,cl=''){const e=document.createElement('button');e.className='tag '+cl;e.textContent=name;e.onclick=fn;const o=new CSS2DObject(e);o.position.copy(p);scene.add(o);return o}
 function model(m,x,z,size,col){function P(k,dx,y,dz,a,b,c,t=col,ry=0,rz=0){part(k,x+dx*size,TOP+y*size,z+dz*size,a*size,b*size,c*size,t,ry,rz)}
-P('rbox',0,.045,0,1.05,.09,.9,'#e2d6b6');
-if(owner?.j===0){
- const habitat=owner.i===11?2:owner.i%3,shade=['#6bbdaf','#278ba3','#294c78'][habitat];
- P('rbox',0,.21,0,1.32,.35,1,'#eee3ca');P('rbox',0,.67,-.14,1.29,.87,.72,shade);
- P('rbox',0,1.13,-.1,1.42,.14,.88,'#f3ead4');
- for(const dx of [-.63,.63])P('cyl',dx,.68,.28,.09,.89,.09,'#f5ddba');
- for(let n=0;n<4;n++){const dx=-.46+n*.24,y=.7+(n%2)*.14;P('ball',dx,y,.27,.23,.105,.09,n%2?'#ffc575':'#ef8e60');P('cone',dx+.15,y,.27,.12,.14,.08,'#eeae72',0,1.57);P('ball',dx-.07,y+.014,.31,.032,.032,.025,ink)}
- for(let n=0;n<6;n++){const dx=-.48+n*.18;P('ico',dx,.38,.29,.18,.12,.13,'#d4b995');P('cyl',dx,.49,.3,.055,.22+(n%3)*.06,.055,habitat===1?'#f39b8e':'#82bf9e',0,.25*Math.sin(n));}
- if(habitat===1){for(let n=0;n<5;n++)P('ring',0,.28,-.32+n*.15,.92,.9,.5,'#a9d7cf')}
- return
+// Each exhibit sits on a polished pebble. The main specimen has a curved
+// backdrop and a low plinth so its markings remain visible from the path.
+const feature=owner.j===0,base=feature?.29:.14;
+P('ball',0,.09,0,feature?1.5:1.04,.2,feature?1.04:.76,'#e2d5b9');
+P('ball',0,.14,0,feature?1.38:.96,.17,feature?.94:.67,'#87c0b9');
+if(feature){
+ P('ball',0,.48,-.21,1.4,.81,.59,'#6ea8ac');
+ P('ring',0,.49,-.28,1.48,1.06,.48,'#ddcfae');
+}
+const lift=feature?.26:0;
+function form(x,y,z,w,h,d,color,angle=0){
+ P('ball',x,base+y+lift,z+.10,w,h,d,color,0,angle);
+}
+function eye(x,y,z){form(x,y,z,.058,.059,.04,'#233a41');form(x-.008,y+.009,z+.015,.018,.018,.012,'#fff9df')}
+function frond(x,z,h,c,tilt){form(x,h*.43,z,.085,h,.09,c,tilt)}
+const fishCol=['#d8814f','#9b9d71','#639bae','#e0c198','#e98148','#d5ddd5','#deac6d','#87af8a','#d9a6bc','#c47f63','#476277','#536981'][owner.i];
+if(['fish','angler','whale'].includes(m)){
+ const whale=m==='whale',dark=m==='angler';
+ form(-.05,.3,0,.81,whale?.47:.4,.37,fishCol);
+ form(.39,.35,0,.16,.32,.11,fishCol,-.65);form(.39,.22,0,.16,.28,.11,fishCol,.66);
+ form(.06,.47,0,.23,.17,.11,fishCol,-.5);form(.04,.24,.18,.22,.11,.065,fishCol,-.55);
+ if(whale)form(-.29,.42,0,.33,.27,.31,fishCol);
+ if(owner.i===4)for(const x of [-.12,.12])form(x,.31,.179,.06,.32,.035,'#fff2ce',-.14);
+ if(dark){form(-.28,.57,0,.046,.25,.04,'#819fac',-.48);P('glow',-.36,base+lift+.69,.1,.09,.09,.09,'#daffc1')}
+ eye(-.28,.35,.148)
+}else if(m==='ray'){
+ form(0,.24,0,.48,.19,.64,'#739fae');for(const side of [-1,1]){form(side*.24,.23,0,.57,.12,.43,'#76a8ae',side*.21);for(let k=0;k<3;k++)form(side*(.12+k*.09),.30,-.05+k*.05,.047,.027,.05,'#b9eafb')}
+ form(0,.21,-.39,.06,.055,.56,'#789e9e');eye(-.09,.31,.2);eye(.09,.31,.2)
+}else if(m==='turtle'){
+ form(0,.27,0,.68,.35,.52,'#709778');form(-.38,.28,0,.25,.19,.21,'#a6be87');eye(-.43,.31,.08);
+ for(const d of [-1,1]){form(-.12,.19,d*.27,.32,.08,.19,'#9caf79',d*.2);form(.21,.18,d*.22,.2,.07,.14,'#93aa73')}
+ for(let k=-1;k<=1;k++)form(k*.15,.435,0,.13,.027,.16,'#91ac83')
+}else if(m==='jelly'||m==='octopus'||m==='anemone'){
+ const jelly=m==='jelly',oct=m==='octopus',c=jelly?'#dbb6cd':oct?'#d88f78':'#efa79e';
+ for(let k=0;k<8;k++){const a=k*PI/4;form(Math.cos(a)*.21,jelly?.22:.18,Math.sin(a)*.18,jelly?.065:.13,jelly?.42:oct?.22:.38,.095,c,Math.cos(a)*.34)}
+ if(jelly){P('dome',0,base+lift+.39,.1,.75,.65,.63,c);form(0,.39,0,.73,.09,.62,'#efd0da')}
+ else if(oct){form(0,.37,0,.47,.53,.41,c);eye(-.1,.37,.18);eye(.1,.37,.18)}
+ else form(0,.08,0,.55,.16,.41,'#d69188')
+}else if(m==='eel'||m==='horse'){
+ if(m==='eel'){for(let k=-1;k<=1;k++){const h=.43+(k+1)*.1;form(k*.23,h*.43,0,.12,h,.13,'#e5cdae',k*.1);form(k*.23-.025,h*.88,0,.16,.13,.14,'#e5cdae');eye(k*.23-.05,h*.89,.06)}}
+ else{form(0,.29,0,.24,.42,.19,'#d9a650');form(-.08,.53,0,.25,.21,.17,'#e3b45f');form(-.22,.49,0,.2,.09,.09,'#edc376');P('ring',.11,base+lift+.11,.1,.24,.24,.25,'#d9a650');eye(-.12,.55,.075)}
+}else if(m==='penguin'){
+ form(0,.32,0,.39,.54,.34,'#354951');form(0,.3,.13,.29,.41,.12,'#f5e8ce');
+ form(0,.58,0,.31,.3,.28,'#374952');form(0,.55,.15,.14,.07,.16,'#df9a55');eye(-.085,.61,.107);eye(.085,.61,.107);
+ for(const side of [-1,1]){form(side*.21,.33,0,.09,.32,.12,'#41535a',side*.26);form(side*.09,.075,.06,.16,.07,.21,'#df9a55')}
+}else if(m==='coral'||m==='kelp'){
+ for(let k=-2;k<=2;k++){const h=.53+.18*Math.cos(k*1.8),dx=k*.13,c=m==='coral'?'#e79c88':'#82ad88';frond(dx,Math.sin(k)*.08,h,c,-k*.13);if(m==='coral')form(dx+.06,h*.56,0,.09,.23,.09,c,-.65)}
+}else{
+ form(0,.12,0,.76,.19,.55,'#ca9c87');form(0,.30,-.1,.69,.42,.13,'#e7beac');form(0,.27,.06,.34,.32,.34,'#fff1cf')
+}
 }
 
-if(['hut','hall','lab','tower','stall'].includes(m)){P('rbox',0,.34,0,.82,.62,.66,cream);P(m==='lab'?'dome':'hip',0,.67,0,1,.49,.87);P('rbox',0,.65,0,.93,.08,.77,wood);for(const dx of [-.26,.26])P('win',dx,.4,.34,.2,.2,.025,glass);P('rbox',0,.22,.34,.15,.32,.04,wood);if(m==='tower'||m==='hall'){P('rbox',.18,.89,-.08,.34,.6,.36,cream);P('hip',.18,1.24,-.08,.49,.24,.49);P('ball',.18,1.02,.107,.23,.23,.04,'#ffe7a9');P('box',.18,1.05,.13,.025,.09,.02,ink)}}
-else if(m==='garden'){for(let j=-1;j<=1;j++){P('rbox',j*.28,.12,0,.22,.13,.76,wood);for(let h=-1;h<=1;h++)P('ico',j*.28,.25,h*.24,.2,.28,.2,leaf[h+1])}}
-else if(m==='court'){P('rbox',0,.1,0,.92,.06,.75,'#67a999');P('box',0,.15,0,.02,.02,.72,cream);for(const dx of [-.4,.4]){P('cyl',dx,.35,0,.04,.48,.04,wood);P('rbox',dx,.6,0,.05,.23,.25,cream)}}
-else if(m==='book'){for(const h of [0,.18,.36]){P('rbox',0,.18+h,0,.77,.15,.58,cream,h);P('rbox',0,.27+h,0,.81,.05,.62,h===.18?glass:col,h)}}
-else if(m==='globe'||m==='dish'||m==='clock'){P('cyl',0,.27,0,.16,.4,.16,wood);P('ball',0,.68,0,.75,.75,m==='clock'?.15:.75,m==='clock'?'#fcea8b':glass);if(m==='clock'){P('box',0,.75,.09,.04,.19,.03,ink);P('box',.08,.67,.09,.18,.04,.03,ink)}else P('ring',0,.67,0,.98,.98,.98,wood,.4,.3)}
-else if(m==='dock'){P('rbox',0,.11,0,.96,.13,.76,glass);for(let j=-2;j<=2;j++)P('box',j*.16,.2+.08*Math.cos(j*.7),0,.15,.08,.32,wood)}
-else if(m==='podium'){for(let j=-1;j<=1;j++)P('rbox',j*.29,.2,0,.28,j===0?.62:.35,.5,'#e6b052');P('ball',0,.75,0,.34,.34,.34,'#ffce67')}
-else{P('rbox',0,.24,0,.85,.25,.68,wood);for(const dx of [-.35,.35])P('cyl',dx,.64,-.22,.07,.8,.07,wood);P('rbox',0,1,-.22,.88,.18,.42);P('rbox',0,.68,-.23,.62,.4,.06,ink)}}
 const silhouettes=[];for(let layer=0;layer<3;layer++){const vertices=[],indices=[],radius=59+layer*12;for(let n=0;n<=128;n++){const a=TAU*n/128,x=radius*Math.cos(a),z=radius*Math.sin(a),h=(3+layer*1.4+noise.noise(x*.065,z*.065)*2.8)*(z>0?.4:1);vertices.push(x,-3,z,x,h,z);if(n)indices.push(n*2-2,n*2-1,n*2,n*2,n*2-1,n*2+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));g.setIndex(indices);const m=new T.MeshBasicMaterial({side:T.DoubleSide});add(g,m);silhouettes.push(m)}
 const terrain=new T.PlaneGeometry(170,170,160,160).rotateX(-PI/2),tp=terrain.attributes.position,colors=[];
 function height(x,z){const r=Math.hypot(x,z),rise=T.MathUtils.smoothstep(r,20,35)*(1-T.MathUtils.smoothstep(r,48,68)),n=noise.noise(x*.07,z*.07)+.35*noise.noise(x*.18,z*.18);return -1.8+rise*(6+n*3)*(z>0?.38:1)}
-for(let n=0;n<tp.count;n++){const h=Math.round(height(tp.getX(n),tp.getZ(n))*5)/5;tp.setY(n,h);new T.Color(['#8fb3ad','#d9c9a3','#aec493','#a3b986','#6f8a62','#b2a38d'][h<-.3?0:h<.3?1:h<1?2:h<3?3:h<6?4:5]).toArray(colors,n*3)}terrain.setAttribute('color',new T.Float32BufferAttribute(colors,3));terrain.computeVertexNormals();add(terrain,new T.MeshStandardMaterial({vertexColors:true,flatShading:true}));
-const forest=new T.InstancedMesh(geometry.cone,new T.MeshStandardMaterial({flatShading:true}),innerWidth<=800?850:2600);scene.add(forest);for(let i=0;i<forest.count;i++){const a=random()*TAU,r=16+36*random(),x=r*Math.cos(a),z=r*Math.sin(a),s=.4+random();dummy.position.set(x,height(x,z)+s*.65,z);dummy.rotation.set(0,a,0);dummy.scale.set(s,s*1.6,s);dummy.updateMatrix();forest.setMatrixAt(i,dummy.matrix);forest.setColorAt(i,new T.Color(leaf[i%3]))}
+for(let n=0;n<tp.count;n++){const h=height(tp.getX(n),tp.getZ(n));tp.setY(n,h);new T.Color(['#8fb3ad','#d9c9a3','#aec493','#a3b986','#6f8a62','#b2a38d'][h<-.3?0:h<.3?1:h<1?2:h<3?3:h<6?4:5]).toArray(colors,n*3)}terrain.setAttribute('color',new T.Float32BufferAttribute(colors,3));terrain.computeVertexNormals();add(terrain,new T.MeshStandardMaterial({vertexColors:true,flatShading:false}));
+const forest=new T.InstancedMesh(geometry.ico,new T.MeshStandardMaterial({flatShading:false}),innerWidth<=800?850:2600);scene.add(forest);for(let i=0;i<forest.count;i++){const a=random()*TAU,r=16+36*random(),x=r*Math.cos(a),z=r*Math.sin(a),s=.4+random();dummy.position.set(x,height(x,z)+s*.65,z);dummy.rotation.set(0,a,0);dummy.scale.set(s,s*1.6,s);dummy.updateMatrix();forest.setMatrixAt(i,dummy.matrix);forest.setColorAt(i,new T.Color(leaf[i%3]))}
 const clouds=[];for(let i=0;i<12;i++){const g=new T.Group();scene.add(g);g.position.set(random()*100-50,8+random()*6,-15-random()*34);for(let j=0;j<4;j++){const p=new T.Mesh(geometry.ball,new T.MeshLambertMaterial({color:'#fff6e5'}));p.position.set(j*1.2,Math.sin(j)*.45,0);p.scale.set(3,1.6,2);g.add(p)}clouds.push(g)}
 const groundMats=[0,1,2].map(n=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=['#ced5ac','#dfd4b5','#c4d3b2'][n];g.fillRect(0,0,256,256);g.fillStyle='#68765c20';for(let j=0;j<256;j+=16)for(let i=0;i<256;i+=16){if(n===0){g.fillRect(i+(j%32?8:0),j,1,16);g.fillRect(i,j,16,1)}else if(n===1)g.fillRect(i+random()*8,j+random()*8,2,2);else g.fillRect(i,j,1,16)}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map:t,roughness:.92,polygonOffset:true,polygonOffsetFactor:-1})});
 const nodes=[],edges=[],link=(a,b)=>{const d=nodes[a].distanceTo(nodes[b]);edges[a].push([b,d]);edges[b].push([a,d])},locations=[],teachers=[];
@@ -112,7 +477,7 @@ function fly(target,offset){flight={start:performance.now(),a:camera.position.cl
 function home(){selected=null;bird=false;ctl.minPolarAngle=25*PI/180;card.hidden=true;clearSelection();const d=innerWidth/innerHeight>1.55?28.5:innerWidth>=innerHeight?38:56;fly(v(0,0,1),v(.24,.33,.87).normalize().multiplyScalar(d))}
 clearSelection=()=>{selected=null;for(const p of pins.splice(0)){scene.remove(p);p.element?.remove();p.geometry?.dispose();p.material?.dispose()}highlight();lines()};
 function flowTitle(f){return DATA.flows[f].map(school).join(' → ')}
-function select(o){clearSelection();selected=o;bird=false;ctl.minPolarAngle=25*PI/180;highlight();lines();let target;if(o.f!==undefined){const f=o.f,r=routes[f],w=walkers[o.w];target=w?w.p.clone():r.curve.getPoint(.5);panel(w?tr(DATA.grades[w.grade],['Year 1','Year 2','Year 3','Year 4','Graduate'][w.grade]):flowTitle(f),flowTitle(f)+' · '+cargo(f),'CAMPUS EXCHANGE');el('p',card,DATA.levels[f]);button(card,tr('查看協作日誌','View exchange log'),()=>{filter=f;$('#log').hidden=false;drawLog()})}else{const {i,j}=o,s=DATA.schools[i];target=(j===undefined?pos[i]:locations[i][j]).clone();if(o.prof){panel(teacher(i),tr('大家好，我是'+s.teacher+'。我專長是'+s.items[0].name+'，這學期會帶你用'+s.items[1].name+'完成海洋主題實作。','Hello! I teach '+course(i,0)+' and guide students through a marine project in '+course(i,1)+'.'),'FACULTY')}else if(j!==undefined){const a=s.items[j];panel(course(i,j),tr(a.summary,'Observe, practise and share your work at the '+course(i,j)+' station.'),'COURSE　/　'+school(i));thumbnail(i,j);[...a.facts,a.hours+' 小時 / 週'].forEach((f,k)=>{const m=el('span',card,'','metric');el('b',m,f.match(/\d+/)[0]);el('div',m,tr(f.replace(/\d+\s*/,''),['per group','exercises','hours / week'][k]))});el('p',card,tr('學習時程　','Study period　')+tr(['第 1 年','第 2–3 年','第 2–3 年','第 4 年'][a.year-1],['Year 1','Years 2–3','Years 2–3','Year 4'][a.year-1]));button(card,school(i),()=>select({i}))}else{panel(school(i),tr('在島上跟著'+s.teacher+'老師探索'+s.items[0].name+'與海洋應用。','Explore '+course(i,0)+' and marine applications with '+teacher(i)+'.'),'ISLAND　/　'+String(i+1).padStart(2,'0'));s.items.forEach((a,j)=>{button(card,'①②③④'[j]+' '+course(i,j),()=>select({i,j}));const p=locations[i][j].clone();p.y+=j===0?1.65:.98;pins.push(tag('①②③④'[j],p,()=>select({i,j})));const lead=new T.Line(new T.BufferGeometry().setFromPoints([p,p.clone().add(v(0,-.4,0))]),new T.LineBasicMaterial({color:0xdb6a41,depthTest:false}));scene.add(lead);pins.push(lead)});button(card,tr('進入觀察窗','Enter observation window'),()=>openAquarium(i===11?2:i===4?1:i%3));button(card,teacher(i),()=>select({i,prof:true}));DATA.flows.forEach((f,n)=>{if(f.includes(i))button(card,flowTitle(n),()=>select({f:n}))})}}const near=o.j!==undefined||o.prof||o.w!==undefined,off=near?v(1.6,2.5,3.2):v(2.75,5.3,6.2);if(innerWidth>800)target.x-=(near ? .6 : 1.5);fly(target,off)}
+function select(o){clearSelection();selected=o;bird=false;ctl.minPolarAngle=25*PI/180;highlight();lines();let target;if(o.f!==undefined){const f=o.f,r=routes[f],w=walkers[o.w];target=w?w.p.clone():r.curve.getPoint(.5);panel(w?tr(DATA.grades[w.grade],['Flying Fish · Year 1','Pomfret · Year 2','Eagle Ray · Year 3','Billfish · Year 4','Whale Shark · Graduate'][w.grade]):flowTitle(f),flowTitle(f)+' · '+cargo(f),'AQUARIUM EXCHANGE');el('p',card,DATA.levels[f]);button(card,tr('查看協作日誌','View exchange log'),()=>{filter=f;$('#log').hidden=false;drawLog()})}else{const {i,j}=o,s=DATA.schools[i];target=(j===undefined?pos[i]:locations[i][j]).clone();if(o.prof){panel(teacher(i),tr('大家好，我是'+s.teacher+'。我專長是'+s.items[0].name+'，這學期會帶你用'+s.items[1].name+'完成海洋主題實作。','Hello! I teach '+course(i,0)+' and guide students through a marine project in '+course(i,1)+'.'),'SPECIES GUIDE')}else if(j!==undefined){const a=s.items[j];panel(course(i,j),tr(a.summary,'Observe, practise and share your work at the '+course(i,j)+' station.'),'SURVEY　/　'+school(i));thumbnail(i,j);[...a.facts,a.hours+' 小時 / 週'].forEach((f,k)=>{const m=el('span',card,'','metric');el('b',m,f.match(/\d+/)[0]);el('div',m,tr(f.replace(/\d+\s*/,''),['per group','exercises','hours / week'][k]))});el('p',card,tr('海洋研習時程　','Survey period　')+tr(['第 1 年','第 2–3 年','第 2–3 年','第 4 年'][a.year-1],['Year 1','Years 2–3','Years 2–3','Year 4'][a.year-1]));button(card,school(i),()=>select({i}))}else{panel(school(i),tr('在島上跟著'+s.teacher+'導師探索'+s.items[0].name+'與海洋應用。','Explore '+course(i,0)+' and marine applications with '+teacher(i)+'.'),'HABITAT　/　'+String(i+1).padStart(2,'0'));s.items.forEach((a,j)=>{button(card,'①②③④'[j]+' '+course(i,j),()=>select({i,j}));const p=locations[i][j].clone();p.y+=j===0?1.65:.98;pins.push(tag('①②③④'[j],p,()=>select({i,j})));const lead=new T.Line(new T.BufferGeometry().setFromPoints([p,p.clone().add(v(0,-.4,0))]),new T.LineBasicMaterial({color:0xdb6a41,depthTest:false}));scene.add(lead);pins.push(lead)});button(card,tr('進入觀察窗','Enter observation window'),()=>openAquarium(i===11?2:i===4?1:i%3));button(card,teacher(i),()=>select({i,prof:true}));DATA.flows.forEach((f,n)=>{if(f.includes(i))button(card,flowTitle(n),()=>select({f:n}))})}}const near=o.j!==undefined||o.prof||o.w!==undefined,off=near?v(1.6,2.5,3.2):v(2.75,5.3,6.2);if(innerWidth>800)target.x-=(near ? .6 : 1.5);fly(target,off)}
 function thumbnail(i,j){const sc=new T.Scene();sc.background=new T.Color('#e9e6d5');sc.add(new T.HemisphereLight(0xffffff,0xb4a18c,2));const light=new T.DirectionalLight(0xffeed1,2);light.position.set(2,4,3);sc.add(light);for(const b of batches.values())for(const part of b.parts)if(part.owner?.i===i&&part.owner?.j===j){const m=new T.Mesh(geometry[b.k],new T.MeshStandardMaterial({color:part.color}));m.matrix.copy(part.matrix);m.matrixAutoUpdate=false;sc.add(m)}const c=new T.PerspectiveCamera(32,1,.1,20),p=locations[i][j].clone().add(v(0,j===0?.55:.25,0));c.position.copy(p).add(v(1.3,1.1,1.8).multiplyScalar(j===0?1.3:.75));c.lookAt(p);const rt=new T.WebGLRenderTarget(160,160,{colorSpace:T.SRGBColorSpace});renderer.setRenderTarget(rt);renderer.render(sc,c);const buf=new Uint8Array(160*160*4);renderer.readRenderTargetPixels(rt,0,0,160,160,buf);renderer.setRenderTarget(null);rt.dispose();const canvas=el('canvas',card);canvas.width=canvas.height=160;canvas.style='position:static;width:100px;height:100px;border-radius:14px';const ctx=canvas.getContext('2d'),img=ctx.createImageData(160,160);for(let n=0;n<160;n++)img.data.set(buf.subarray(n*640,(n+1)*640),(159-n)*640);ctx.putImageData(img,0,0);sc.children.forEach(m=>m.material?.dispose())}
 const aqDialog=$('#aquarium'), aqCanvas=$('#aqView'), pen=aqCanvas.getContext('2d');
 const records=new Set((stored('tidal-aquarium-stamps')||'').split(',').filter(Boolean));
@@ -134,7 +499,7 @@ function inspectFish(n){
  if(n!==targetFish[tank]){$('#aqResult').textContent=tr('這隻的特徵不同。再看看游向、花紋或頭部。','Different features. Check the direction, markings or head again.');return}
  records.add(String(tank));stored('tidal-aquarium-stamps',[...records].join(','));
  $('#aqIndex').textContent='OCEAN FIELD NOTES　/　0'+(tank+1)+'　·　'+records.size+'/3';
- $('#aqResult').textContent=tr(...e.species)+'　·　'+tr(...e.note);const next=$('#aqNext');next.hidden=false;next.textContent=tank<2?tr('前往下一展缸 →','Next exhibit →'):tr('完成航線，返回校園','Finish trail and return');next.onclick=()=>tank<2?openAquarium(tank+1):aqDialog.close()
+ $('#aqResult').textContent=tr(...e.species)+'　·　'+tr(...e.note);const next=$('#aqNext');next.hidden=false;next.textContent=tank<2?tr('前往下一展缸 →','Next exhibit →'):tr('完成航線，返回展島','Finish trail and return');next.onclick=()=>tank<2?openAquarium(tank+1):aqDialog.close()
 }
 $('#aqClose').onclick=()=>aqDialog.close();aqDialog.addEventListener('close',()=>{dirty=true});
 function oval(x,y,rx,ry,color){pen.fillStyle=color;pen.beginPath();pen.ellipse(x,y,rx,ry,0,0,TAU);pen.fill()}
@@ -161,8 +526,8 @@ aqCanvas.onclick=ev=>{const r=aqCanvas.getBoundingClientRect(),x=(ev.clientX-r.l
 
 button($('#tools'),tr('≈ 水族航線','≈ Aquarium trail'),()=>openAquarium(0));
 function menu(){const root=$('section'),q=$('input').value.trim().toLowerCase();root.replaceChildren();if(tab){DATA.flows.forEach((f,i)=>{if((flowTitle(i)+cargo(i)).toLowerCase().includes(q))button(root,flowTitle(i)+' · '+cargo(i),()=>select({f:i}))});return}DATA.schools.forEach((s,i)=>{if(![school(i),teacher(i),...s.items.map((a,j)=>course(i,j))].join().toLowerCase().includes(q))return;const d=el('details',root),h=el('summary',d,String(i+1).padStart(2,'0')+'　'+school(i));d.open=!!q;button(d,school(i),()=>select({i}));s.items.forEach((a,j)=>button(d,'①②③④'[j]+' '+course(i,j),()=>select({i,j})));button(d,teacher(i),()=>select({i,prof:true}))})}
-function drawLog(){const p=$('#log');p.replaceChildren();el('small',p,'● LIVE','eyebrow');el('h3',p,tr('城市日誌','Campus journal'));button(p,'×',()=>p.hidden=true);const s=el('select',p);[tr('全部路線','All routes'),...routes.map((r,i)=>flowTitle(i))].forEach((t,i)=>{el('option',s,t).value=i-1});s.value=filter;s.onchange=()=>{filter=+s.value;drawLog()};const list=el('ol',p);events.filter(e=>filter<0||e.f===filter).slice(0,8).forEach(e=>el('li',list,e.clock+' · '+cargo(e.f)+' '+tr({depart:'出發',arrive:'抵達',handoff:'交接'}[e.type],e.type)));if(!list.children.length)el('p',p,tr('等候學生抵達…','Waiting for students…'))}
-for(const [i,t] of [tr('學院主題','Schools'),tr('協作關係','Exchanges')].entries())button($('#tabs'),t,()=>{tab=i;menu()});$('input').placeholder=tr('搜尋學院、課程或老師','Find a school, course or teacher');$('input').oninput=menu;menu();
+function drawLog(){const p=$('#log');p.replaceChildren();el('small',p,'● LIVE','eyebrow');el('h3',p,tr('巡缸日誌','Aquarium log'));button(p,'×',()=>p.hidden=true);const s=el('select',p);[tr('全部路線','All routes'),...routes.map((r,i)=>flowTitle(i))].forEach((t,i)=>{el('option',s,t).value=i-1});s.value=filter;s.onchange=()=>{filter=+s.value;drawLog()};const list=el('ol',p);events.filter(e=>filter<0||e.f===filter).slice(0,8).forEach(e=>el('li',list,e.clock+' · '+cargo(e.f)+' '+tr({depart:'出發',arrive:'抵達',handoff:'交接'}[e.type],e.type)));if(!list.children.length)el('p',p,tr('等候調查隊靠岸…','Waiting for survey teams…'))}
+for(const [i,t] of [tr('生物展區','Galleries'),tr('協作關係','Exchanges')].entries())button($('#tabs'),t,()=>{tab=i;menu()});$('input').placeholder=tr('搜尋展島、觀察任務或導師','Find a gallery, survey or guide');$('input').oninput=menu;menu();
 for(const [t,fn] of [[tr('⌂ 全景','⌂ Home'),home],[tr('☷ 清單','☷ Index'),()=>{const a=$('aside');a.hidden=!a.hidden;if(!a.hidden&&innerWidth<=800)card.hidden=true}],[tr('? 說明','? Guide'),help]])button($('#tools'),t,fn);
 function hud(icon,t,fn){const b=button(nav,t,()=>{const state=fn();if(typeof state==='boolean')b.setAttribute('aria-pressed',state);dirty=true});const g=document.createElement('b');g.textContent=icon;b.prepend(g);return b}
 DATA.times.forEach((h,i)=>hud(String(h).padStart(2,'0'),tr(['清晨','白天','黃昏','夜晚'][i],['Dawn','Day','Dusk','Night'][i]),()=>{minute=h*60;lighting()}));hud('♧',tr('名牌','Names'),()=>names=!names);hud('▣',tr('搬運','Cargo'),()=>badges=!badges).setAttribute('aria-pressed',true);hud('⇄',tr('協作線','Routes'),()=>{showFlows=!showFlows;lines();return showFlows});hud('Ⅱ',tr('暫停','Pause'),()=>paused=!paused);hud('◎',tr('鳥瞰','Above'),()=>{if(bird)home();else{bird=true;ctl.minPolarAngle=0;fly(ctl.target.clone(),v(.01,42,6))}return bird});hud('▤',tr('日誌','Journal'),()=>{const p=$('#log');p.hidden=!p.hidden;if(!p.hidden)drawLog();return !p.hidden});$('#mobilehud').textContent=tr('◷ 時間','◷ Time');$('#mobilehud').onclick=()=>nav.classList.toggle('open');
@@ -174,7 +539,7 @@ ctl.addEventListener('change',()=>dirty=true);motion.addEventListener('change',(
 new ResizeObserver(()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<=800?1.4:1.75));renderer.setSize(innerWidth,innerHeight);labels.setSize(innerWidth,innerHeight);dirty=true}).observe(main);
 home();if(flight){camera.position.copy(flight.b);ctl.target.copy(flight.d);flight=null}if(!stored('tidalIntro2')){help();stored('tidalIntro2','1')}lines();lighting();let last=0,layoutTime=0;
 renderer.setAnimationLoop(ms=>{if(aqDialog.open){paintAquarium(ms);last=ms;return}const dt=Math.min(.08,(ms-last)/1000);last=ms;const run=!paused&&!motion.matches&&!document.hidden;if(run){elapsed+=dt;minute=(minute+dt*10)%1440;lighting();water.uniforms.clock.value=elapsed;clouds.forEach(c=>{c.position.x+=dt*.08;if(c.position.x>56)c.position.x=-56});dirty=true}if(flight){let t=Math.min(1,(ms-flight.start)/800);const f=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;camera.position.lerpVectors(flight.a,flight.b,f);ctl.target.lerpVectors(flight.c,flight.d,f);if(t===1)flight=null;dirty=true}ctl.update();if(!dirty)return;const d=camera.position.distanceTo(ctl.target);move(run?dt:0,d);routes.forEach((r,i)=>{r.line.material.uniforms.time.value=elapsed;r.line.material.uniforms.cut.value=motion.matches?.6:({official:1,thematic:.6,pending:.3}[DATA.levels[i]])});teachers.forEach((p,i)=>p.visible=d<16||selected?.i===i);for(const b of batches.values())if(b.lod)b.mesh.visible=d<26;renderer.render(scene,camera);labels.render(scene,camera);if(ms-layoutTime>120||!run){arrange();layoutTime=ms}dirty=false});$('#msg').remove();
-}catch(e){$('#msg').textContent=tr('無法載入 3D 校園，請檢查網路與 WebGL 支援。','Cannot load the campus. Check WebGL and your connection. ')+e.message}
+}catch(e){$('#msg').textContent=tr('無法載入 3D 展島，請檢查網路與 WebGL 支援。','Cannot load the aquarium. Check WebGL and your connection. ')+e.message}
 
 
 </script></html>

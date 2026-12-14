@@ -1,13 +1,18 @@
-﻿# 潮間學城
+# 政策島 · 潮間學城
 
-單頁 Three.js 校園展示，首頁為 index.html，統計服務位於 api/visits.js。
+海洋 AI 微縮校園。12 座六角島上有 48 個課程與活動、12 位示範教師，以及 8 條學生協作路線。師生身分與課程數字均為虛構。海洋題材參考[海生館參觀內容](https://www.nmmba.gov.tw/cp.aspx?n=4A2DB40EB35F337E&s=058259B757CDB3D9)。所有模型、紋理與圖示由程式產生。
 
-## 部署到 Vercel
+![WebGL 校園實景](preview.png)
 
-在 Vercel 的 202612114 專案連結 GitHub 儲存庫 yifangtseng/202612114，Production Branch 選 main。若尚未建立專案，可從 Add New → Project 匯入該儲存庫。Root Directory 使用儲存庫根目錄，Framework Preset 選 Other，Build Command 留空，然後部署。
+## 開啟校園
 
-## 啟用訪客統計
+入口為 `index.html`，Three.js 0.160.0 透過 jsDelivr 載入。可直接開啟或以靜態伺服器提供。英文介面使用 `?lang=en`。桌面拖曳旋轉，手機一指平移、兩指旋轉與縮放。點島牌看課程，近看可點老師名牌，點學生可看搬運路線。操作說明可從左上角再次打開。
 
-在 Upstash Redis 的 REST API 設定取得網址及權杖。在 Vercel 專案的 Environment Variables 加入 UPSTASH_REDIS_REST_URL 與 UPSTASH_REDIS_REST_TOKEN，套用至 Production，再重新部署。權杖只存於伺服器環境變數。
+## Vercel 與 Upstash
 
-部署後開啟首頁，點選學院與課程。點「統計」可查看累計訪客、瀏覽次數及平均停留秒數。訪客以瀏覽器儲存的隨機識別碼計算，停留時間於離開頁面時回報。統計未設定時，校園仍可使用。3D 場景需要 WebGL 與連線至 jsDelivr。
+將 Vercel 專案 `202612114` 連結此 GitHub repository，Production Branch 使用 `main`，Root Directory 使用根目錄，Framework Preset 選 Other，Build Command 留空。Vercel 將 `api/visits.js` 作為伺服器函式提供。
+
+在專案的 Production 環境設定 `UPSTASH_REDIS_REST_URL` 和 `UPSTASH_REDIS_REST_TOKEN`，或使用既有的 `KV_REST_API_URL` 和 `KV_REST_API_TOKEN`，再部署使設定生效。REST token 僅供伺服器使用。
+
+「說明 → 參訪紀錄」顯示累計造訪、匿名瀏覽器數、平均可見停留秒數，以及最近 30 個有紀錄日期的造訪與訪客數。每次開頁建立造訪 ID，訪客 ID 儲存在 localStorage。清除瀏覽資料或換裝置會取得新 ID。每 30 秒、頁面隱藏或離開時更新停留時間。各日依造訪首次回報的臺灣日期歸戶。重送同一次造訪的累計秒數只會計入增量。舊版本的累計資料保留，每日統計自新版上線起收集。
+
